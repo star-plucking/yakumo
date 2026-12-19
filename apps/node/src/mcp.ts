@@ -46,7 +46,7 @@ export function serveMcp(
         result: {
           protocolVersion: params.protocolVersion,
           capabilities: { tools: {} },
-          serverInfo: { name: 'collab', version: '0.7.1' },
+          serverInfo: { name: 'collab', version: '0.8.0' },
         },
       })
     if (method === 'ping') return reply({ result: {} })

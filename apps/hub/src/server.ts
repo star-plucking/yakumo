@@ -3,6 +3,7 @@ import { invitations, sendInvitation, respondInvitation } from './invitations.ts
 import { receiveSkillReview, reviewTargets } from './skill-reviews.ts'
 import {
   reviewPhase,
+  reviewProgress,
   skillReviewPrompt,
   type SkillUpdate,
 } from '../../../packages/protocol/skill-review.ts'
@@ -594,12 +595,26 @@ export async function build(root: string, tls: string) {
           r.version === source.version &&
           r.workspaceId &&
           task.owner === owner &&
-          (index === 0 || index === 1) &&
+          typeof index === 'number' &&
+          Number.isInteger(index) &&
+          index >= 0 &&
+          index < r.agents.length &&
           r.attempt === attempt &&
           task.state === 'working' &&
-          r.phase === phase &&
-          ((phase === 'independent' && !r.opinions[index]) || (phase === 'cross' && index === 0)),
+          r.phase === phase,
         '联审请求已失效',
+        409,
+      )
+      const { stage, round } = reviewProgress(r)
+      check(
+        (req.body.round ?? 1) === round &&
+          (req.body.stage ?? (phase === 'cross' ? 'summary' : 'independent')) === stage &&
+          (stage === 'summary'
+            ? index === 0
+            : stage === 'independent'
+              ? !r.opinions[index]
+              : !r.exchanges![round - 2][index]),
+        '本轮评审请求已失效',
         409,
       )
       const ref = r.targets?.[index]
@@ -619,7 +634,7 @@ export async function build(root: string, tls: string) {
       check(
         s.run(
           'INSERT OR IGNORE INTO seen VALUES(?)',
-          ['remote-review', task.id, attempt, phase, index].join(':'),
+          ['remote-review', task.id, attempt, stage, round, index].join(':'),
         ).changes,
         '本次请求已派发',
         409,
@@ -630,8 +645,16 @@ export async function build(root: string, tls: string) {
         r.base,
         diff,
         phase === 'cross'
-          ? { opinions: r.opinions }
-          : { role: index === 0 ? '核对行为与边界条件' : '核对接口、状态与异常路径' },
+          ? r
+          : {
+              role:
+                index === 0
+                  ? '核对行为与边界条件'
+                  : index === 1
+                    ? '核对接口、状态与异常路径'
+                    : '独立寻找反例，核对需求、测试覆盖与遗漏的回归路径',
+            },
+        index,
       )
       const control = new AbortController()
       reply.raw.once('close', () => control.abort())

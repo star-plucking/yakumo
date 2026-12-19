@@ -19,7 +19,7 @@ export async function codexSkills(cwds: string[]): Promise<CodexList> {
   const rpc = connect('codex', ['app-server'], cwds[0], () => {})
   const timeout = setTimeout(() => void rpc.close(), 15000)
   try {
-    await rpc.request('initialize', { clientInfo: { name: 'collab', version: '0.7.1' } })
+    await rpc.request('initialize', { clientInfo: { name: 'collab', version: '0.8.0' } })
     rpc.notify('initialized', {})
     const result = await rpc.request('skills/list', { cwds, forceReload: true })
     return result.data

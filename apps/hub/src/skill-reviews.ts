@@ -65,8 +65,8 @@ export function receiveSkillReview(s: Store, owner: string, d: Device, a: SkillU
   check(!/[\\/\x00-\x1f]/.test(repository) && !repository.startsWith('@team:'), '仓库名无效')
   const project = existing?.project ?? w?.project ?? repository
   check(
-    Array.isArray(a.agents) && a.agents.length === 2 && a.agents.every((k) => agents.includes(k)),
-    '需要两位评审',
+    Array.isArray(a.agents) && a.agents.length >= 2 && a.agents.every((k) => agents.includes(k)),
+    '需要至少两位评审',
   )
   check(
     Array.isArray(a.paths) &&
@@ -77,7 +77,10 @@ export function receiveSkillReview(s: Store, owner: string, d: Device, a: SkillU
     '需要仓库相对路径',
   )
   check(/^[a-f0-9]{40,64}$/.test(a.base) && /^[a-f0-9]{64}$/.test(a.digest), '快照摘要无效')
-  check(Array.isArray(a.opinions) && a.opinions.length === 2 && Array.isArray(a.errors), '联审意见无效')
+  check(
+    Array.isArray(a.opinions) && a.opinions.length === a.agents.length && Array.isArray(a.errors),
+    '联审意见无效',
+  )
   const opinions = a.opinions.map((items) => {
     if (items === null) return null
     check(Array.isArray(items), '联审意见无效')
@@ -91,11 +94,20 @@ export function receiveSkillReview(s: Store, owner: string, d: Device, a: SkillU
       }
     })
   })
+  if (a.exchanges !== undefined)
+    check(Array.isArray(a.exchanges) && a.exchanges.length <= 5, '交叉评审轮次无效')
+  let ready = opinions.every(Boolean)
+  const exchanges = a.exchanges?.map((row) => {
+    check(Array.isArray(row) && row.length === a.agents.length, '交叉评审人数不符')
+    check(ready || row.every((item) => item === null), '前一轮尚未收齐')
+    ready = row.every(Boolean)
+    return row.map((item) => (item === null ? null : str(item, 400000)))
+  })
   const errors = a.errors.map((e) => str(e, 2000))
   const phase = a.phase
   check(['independent', 'cross', 'failed', 'done'].includes(phase), '无效联审阶段')
-  if (phase === 'cross' || phase === 'done')
-    check(opinions.every(Boolean) && !errors.length, '两份意见尚未收齐')
+  if (phase === 'cross' || phase === 'done') check(opinions.every(Boolean), '初审意见尚未收齐')
+  if (phase === 'done') check(ready && !errors.length, '交叉评审尚未完成')
   if (phase === 'failed') check(errors.length, '缺少失败记录')
   const started = a.started
   check(Number.isSafeInteger(started) && started > 0, '联审时间无效')
@@ -124,7 +136,7 @@ export function receiveSkillReview(s: Store, owner: string, d: Device, a: SkillU
     )
     return { nodeId: peer.id, name: peer.name, agent: ref.agent, version: ref.version }
   })
-  if (targets) check(targets.length === 2, '请指定两位评审的主机')
+  if (targets) check(targets.length === a.agents.length, '请为每位评审指定主机')
   const r: SkillReview = {
     nodeId: d.id,
     nodeName: d.name,
@@ -142,6 +154,7 @@ export function receiveSkillReview(s: Store, owner: string, d: Device, a: SkillU
     digest: a.digest,
     paths: a.paths,
     opinions,
+    exchanges,
     errors,
     stale: a.stale === true,
     report: phase === 'done' ? str(a.report, 400000) : undefined,
@@ -155,6 +168,7 @@ export function receiveSkillReview(s: Store, owner: string, d: Device, a: SkillU
     check(
       old.workspaceId === a.workspaceId &&
         old.base === r.base &&
+        (old.exchanges?.length ?? 0) === (r.exchanges?.length ?? 0) &&
         old.repository === r.repository &&
         JSON.stringify([old.paths, old.agents, old.targets]) ===
           JSON.stringify([r.paths, r.agents, r.targets]),

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "yakumo": {
+      "command": "node",
+      "args": ["/absolute/path/to/yakumo/apps/desktop/cli.ts", "review-mcp"]
+    }
+  }
+}

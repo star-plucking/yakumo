@@ -20,7 +20,7 @@ export async function chooseResponders(request: GroupRequest): Promise<GroupDeci
   const timer = setTimeout(() => void rpc.close(), 90000)
   try {
     await rpc.request('initialize', {
-      clientInfo: { name: 'collab', version: '0.7.1' },
+      clientInfo: { name: 'collab', version: '0.8.0' },
       protocolVersion: 1,
       clientCapabilities: {},
     })

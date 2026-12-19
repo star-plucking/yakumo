@@ -56,7 +56,7 @@ async function codex() {
   const rpc = connect('codex', ['app-server'], tmpdir(), () => {})
   const timer = setTimeout(() => void rpc.close(), 25000)
   try {
-    await rpc.request('initialize', { clientInfo: { name: 'collab', version: '0.7.1' } })
+    await rpc.request('initialize', { clientInfo: { name: 'collab', version: '0.8.0' } })
     rpc.notify('initialized', {})
     const result = await rpc.request('account/rateLimits/read', { excludeResetCreditDetails: true })
     return codexQuota(result.rateLimits)

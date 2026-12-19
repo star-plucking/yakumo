@@ -366,3 +366,74 @@ test('实验归档可独立复演两代源码，来源排序会传给下一代',
     [1, 0],
   ])
 })
+
+test('Skill 多人并行，轮内隔离，失败只补缺席成员，再汇总所有轮次', async (t) => {
+  const { dir } = fixture(t)
+  const git = (...args: string[]) => execFileSync('git', args, { cwd: dir })
+  git('init', '-q')
+  writeFileSync(join(dir, 'a.ts'), 'let a=1\n')
+  git('add', 'a.ts')
+  git('-c', 'user.name=T', '-c', 'user.email=t@example.org', 'commit', '-qm', 'base')
+  writeFileSync(join(dir, 'a.ts'), 'let a=2\n')
+  const input = { path: dir, goal: '检查常量改动' }
+  const agents = ['codex', 'claude', 'antigravity']
+  const calls: string[] = []
+  const gate = Promise.withResolvers<void>()
+  let once = true
+  const service = localReview(dir, join(dir, 'reviews'), async (agent, prompt) => {
+    if (prompt.includes('独立分析')) {
+      calls.push('1' + agent)
+      await gate.promise
+      return { text: JSON.stringify([{ line: 7, title: agent, reason: '首轮证据' }]) }
+    }
+    for (const name of agents) assert.ok(prompt.includes('"title":"' + name + '"'))
+    if (prompt.includes('第 2 轮交叉评审')) {
+      calls.push('2' + agent)
+      assert.doesNotMatch(prompt, /第二轮意见/)
+      if (once && agent === 'claude') {
+        once = false
+        throw Error('中断')
+      }
+      return { text: '第二轮意见' + agent }
+    }
+    for (const name of agents) assert.ok(prompt.includes('第二轮意见' + name))
+    if (prompt.includes('第 3 轮交叉评审')) {
+      calls.push('3' + agent)
+      assert.doesNotMatch(prompt, /第三轮意见/)
+      return { text: '第三轮意见' + agent }
+    }
+    for (const name of agents) assert.ok(prompt.includes('第三轮意见' + name))
+    calls.push('汇总' + agent)
+    return { text: '最终报告' }
+  })
+  t.after(service.close)
+  const defaults = await service.call('review_preview', input)
+  assert.deepEqual(defaults.agents, ['codex', 'codex'])
+  assert.equal(defaults.rounds, 1)
+  for (const rounds of [0, 1.5, 7, '2'])
+    await assert.rejects(service.call('review_preview', { ...input, rounds }), /轮次/)
+  for (const list of [['codex'], ['codex', 'invalid']])
+    await assert.rejects(service.call('review_preview', { ...input, agents: list }), /评审/)
+  await assert.rejects(
+    service.call('review_preview', { ...input, agents, hosts: ['local', 'local'] }),
+    /主机/,
+  )
+  const { id, roles } = await service.call('review_preview', { ...input, agents, rounds: 3 })
+  assert.equal(roles?.length, 3)
+  await service.call('review_start', { id })
+  assert.deepEqual(
+    calls,
+    agents.map((a) => '1' + a),
+  )
+  gate.resolve()
+  const failed = await service.call('review_status', { id, wait: true })
+  assert.equal(failed.state, 'failed')
+  assert.equal(failed.round, 2)
+  assert.equal(failed.completed, 2)
+  assert.equal(calls.length, 6)
+  await service.call('review_retry', { id })
+  const done = await service.call('review_status', { id, wait: true })
+  assert.equal(done.report, '最终报告', JSON.stringify(done.errors))
+  assert.equal(done.completed, 3)
+  assert.deepEqual(calls.slice(6), ['2claude', '3codex', '3claude', '3antigravity', '汇总codex'])
+})

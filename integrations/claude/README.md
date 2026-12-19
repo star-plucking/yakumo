@@ -24,7 +24,7 @@ integrations/claude/install.sh
 
 > /yakumo 让 Claude 和 Antigravity 联审 src/a.ts，查看报告。
 
-Claude Code 根据 Skill 描述自动匹配自然语言请求，也可以用 `/yakumo` 显式调用。未指定评审者时使用 `["claude","codex"]`。默认只读，只审相对 HEAD 的已跟踪改动，新文件需要在请求里点名。报告列出位置、双方发现、分歧和证据。工作区改变后提示报告针对旧快照。失败后可以说「重试这次联审」。首次调用 MCP 工具时 Claude Code 可能请求授权。
+Claude Code 根据 Skill 描述自动匹配自然语言请求，也可以用 `/yakumo` 显式调用。未指定评审者时使用 `["claude","codex"]`。默认只读，只审相对 HEAD 的已跟踪改动，新文件需要在请求里点名。报告列出位置、各方发现、分歧和证据。工作区改变后提示报告针对旧快照。失败后可以说「重试这次联审」。首次调用 MCP 工具时 Claude Code 可能请求授权。
 
 ## 测试
 

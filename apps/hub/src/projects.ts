@@ -13,8 +13,9 @@ export function projectOverview(s: Store, person: string): ProjectRoom[] {
         const members = new Map(t.members.filter((m) => !m.binding).map((m) => [m.id, m]))
         const r = t.skillReview
         if (r && t.state === 'working') {
+          const pending = r.exchanges?.find((row) => row.includes(null))
           r.agents.forEach((agent, i) => {
-            if (r.phase === 'cross' ? i === 0 : !r.opinions[i])
+            if (r.phase === 'cross' ? (pending ? !pending[i] : i === 0) : !r.opinions[i])
               activity.push({ host: r.targets?.[i]?.name ?? r.nodeName, agent, stage: 'accepted' })
           })
         }

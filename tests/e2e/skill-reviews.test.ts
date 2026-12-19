@@ -246,11 +246,28 @@ test(
     const crossReport = await retry.call('review_status', { id: lead, wait: true })
     assert.equal(crossReport.report, '异机汇总', JSON.stringify(crossReport.errors))
     assert.equal(remote, 3)
+    const multi = await retry.call('review_preview', {
+      ...input,
+      agents: ['codex', 'claude', 'codex'],
+      hosts: ['local', 'local', 'Center'],
+      rounds: 3,
+    })
+    await retry.call('review_start', { id: multi.id })
+    const result = await retry.call('review_status', { id: multi.id, wait: true })
+    assert.equal(result.state, 'done', JSON.stringify(result.errors))
+    assert.equal(result.panel?.state, 'synced')
+    assert.equal(remote, 6)
+    const synced = (await api('/tasks/' + multi.id)).task.skillReview
+    assert.equal(synced.targets[2].nodeId, center.id)
+    assert.deepEqual(synced.exchanges, [
+      ['done', 'done', '异机汇总'],
+      ['done', 'done', '异机汇总'],
+    ])
     const { id: y } = await retry.call('review_preview', cross)
     await api(flag, { enabled: false })
     await retry.call('review_start', { id: y })
     assert.equal((await retry.call('review_status', { id: y, wait: true })).state, 'failed')
-    assert.equal(remote, 3)
+    assert.equal(remote, 6)
 
     await hub.close()
     const { id: z } = await retry.call('review_preview', input)

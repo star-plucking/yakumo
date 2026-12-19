@@ -32,7 +32,7 @@ export function SkillReviewRoom({ room }: { room: Room }) {
           {task.criteria && <p>{task.criteria}</p>}
           <div className="review-progress">
             {['独立评审', '交叉复核', '报告'].map((label, i) => {
-              const current = r.phase === 'done' ? 3 : complete === 2 ? 1 : 0
+              const current = r.phase === 'done' ? 3 : complete === r.agents.length ? 1 : 0
               return (
                 <span key={label} className={i < current ? 'past' : i === current ? 'current' : ''}>
                   {label}
@@ -89,6 +89,21 @@ export function SkillReviewRoom({ room }: { room: Room }) {
           </section>
         )}
         <section className="review-card">
+          {r.exchanges?.map((row, k) => (
+            <details key={k}>
+              <summary>
+                第 {k + 2} 轮交叉评审 · {row.filter(Boolean).length}/{r.agents.length}
+              </summary>
+              {row.map((opinion, i) => (
+                <div key={i}>
+                  <h3>
+                    #{i + 1} {names[r.agents[i]]}
+                  </h3>
+                  {opinion ? <MessageBody text={opinion} /> : '尚未收到意见'}
+                </div>
+              ))}
+            </details>
+          ))}
           <h2>独立意见</h2>
           {r.agents.map((a, i) => (
             <details key={i} open={!r.report}>

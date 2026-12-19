@@ -15,7 +15,7 @@
 ## 前置条件
 
 - `PATH` 中已有可执行的 `agy`（Antigravity CLI）与 `collab`（提供 `collab review-mcp`）。
-- 发起真实联审时，参与评审的两个客户端需已在当前机器登录可用（默认 `antigravity` 与 `codex`）。
+- 发起真实联审时，参与评审的各个客户端需已在当前机器登录可用（默认 `antigravity` 与 `codex`）。
 
 ## 安装与重复安装
 
@@ -53,7 +53,7 @@ ls -l ~/.gemini/config/skills/yakumo/SKILL.md
 
 默认行为约定：
 
-- **默认评审组合**：未指定时显式使用 `["antigravity", "codex"]`；用户点名一位其它客户端时与 `antigravity` 配对；点名两位时保持用户指定组合与顺序。
+- **默认评审组合**：未指定时显式使用 `["antigravity", "codex"]`；用户点名一位其它客户端时与 `antigravity` 配对；点名两位或更多时保持用户指定组合与顺序。
 - **默认只读与澄清**：范围、目标或权限不清时先逐个澄清；评审过程严格只读，不自动改代码。
 - **完整流程支持**：支持仅预览、沿用同一 `id` 等待完成并取回报告、失败重试（`review_retry`）以及工作区变化后的旧快照提醒（`stale=true`）。
 

@@ -13,6 +13,7 @@ import { deviceApi, readConfig, type Config } from '../node/src/client.ts'
 import { publishReview, queuedReview } from '../node/src/review-sync.ts'
 import {
   skillReviewPrompt,
+  reviewProgress,
   type ReviewTarget,
   type SkillFinding as Finding,
   type SkillUpdate,
@@ -45,6 +46,7 @@ type Review = {
   attempt?: number
   pid?: number
   opinions: (Finding[] | null)[]
+  exchanges?: (string | null)[][]
   errors: string[]
   report?: string
   state: 'preview' | 'running' | 'failed' | 'done'
@@ -67,14 +69,26 @@ const tools = [
       goal: text,
       criteria: text,
       paths: { type: 'array', items: text },
-      agents: { type: 'array', items: { type: 'string', enum: agents }, minItems: 2, maxItems: 2 },
+      agents: {
+        type: 'array',
+        items: { type: 'string', enum: agents },
+        minItems: 2,
+        default: ['codex', 'codex'],
+        description: '至少两位，按用户指定顺序并行评审。可重复，默认两个独立 Codex 会话。',
+      },
+      rounds: {
+        type: 'integer',
+        minimum: 1,
+        maximum: 6,
+        default: 1,
+        description: '首轮独立，后续全员交叉评审。最终复核报告不计入轮次。',
+      },
       personal: { type: 'boolean' },
       localOnly: { type: 'boolean', description: '仅本机保存，不同步到配对面板。' },
       hosts: {
         type: 'array',
         items: text,
         minItems: 2,
-        maxItems: 2,
         description:
           '仅当用户明确点名跨机时指定。顺序对应 agents，local 表示本机，其他值是本人同项目的主机名或设备 ID。',
       },
@@ -83,7 +97,7 @@ const tools = [
   ),
   tool(
     'review_start',
-    '启动预览范围内的两位独立只读评审。随后用 review_status 等待并把报告带回原会话。',
+    '按预览名单和轮次启动并行只读联审。随后用 review_status 等待并把报告带回原会话。',
     { id: text },
   ),
   tool(
@@ -207,6 +221,7 @@ export function localReview(root: string, dir: string, ask = consult) {
       paths,
       phase: r.state === 'running' ? (r.opinions.every(Boolean) ? 'cross' : 'independent') : r.state,
       opinions: r.opinions,
+      exchanges: r.exchanges,
       errors: r.errors,
       report: r.report,
       stale,
@@ -236,7 +251,7 @@ export function localReview(root: string, dir: string, ask = consult) {
   }
   async function run(r: Review) {
     const positionsByLine = positions(r.snapshot)
-    const signal = AbortSignal.any([stop.signal, AbortSignal.timeout(300000)])
+
     r.errors = []
     r.pid = process.pid
     r.started ??= Date.now()
@@ -244,11 +259,12 @@ export function localReview(root: string, dir: string, ask = consult) {
     r.state = 'running'
     save(r)
     async function request(index: number, phase: 'independent' | 'cross') {
+      const signal = AbortSignal.any([stop.signal, AbortSignal.timeout(300000)])
       if (!r.targets?.[index]) {
-        const step = phase === 'cross' ? { opinions: r.opinions } : { role: r.roles[index] }
+        const step = phase === 'cross' ? r : { role: r.roles[index] }
         return ask(
           r.agents[index],
-          skillReviewPrompt(r.goal, r.criteria, r.snapshot.base, r.snapshot.diff, step),
+          skillReviewPrompt(r.goal, r.criteria, r.snapshot.base, r.snapshot.diff, step, index),
           signal,
         )
       }
@@ -260,34 +276,48 @@ export function localReview(root: string, dir: string, ask = consult) {
         method: 'POST',
         signal,
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ index, phase, attempt: r.attempt, diff: r.snapshot.diff }),
+        body: JSON.stringify({
+          index,
+          phase,
+          ...reviewProgress(r),
+          attempt: r.attempt,
+          diff: r.snapshot.diff,
+        }),
       })
       return (await response.json()) as { text: string }
     }
-    await Promise.all(
-      r.agents.map(async (_, i) => {
-        if (r.opinions[i]) return
-        try {
-          const result = await request(i, 'independent')
-          const items = JSON.parse(result.text)
-          if (!Array.isArray(items)) throw Error('评审结果格式不正确')
-          r.opinions[i] = items.map((f) => {
-            const location = positionsByLine[f.line - 1]
-            if (
-              !Number.isInteger(f.line) ||
-              !location ||
-              typeof f.title !== 'string' ||
-              typeof f.reason !== 'string'
-            )
-              throw Error('缺少引用或差异行号越界')
-            return { line: f.line, title: f.title, reason: f.reason, location }
-          })
-        } catch (e) {
-          r.errors.push('评审 ' + (i + 1) + ' · ' + (e as Error).message)
-        }
-        save(r)
-      }),
-    )
+    for (const [row, entries] of [r.opinions, ...(r.exchanges ?? [])].entries()) {
+      await Promise.all(
+        r.agents.map(async (_, i) => {
+          if (entries[i] !== null) return
+          try {
+            const result = await request(i, row === 0 ? 'independent' : 'cross')
+            if (row > 0) {
+              if (!result.text.trim()) throw Error('未收到交叉评审意见')
+              r.exchanges![row - 1][i] = result.text
+            } else {
+              const items = JSON.parse(result.text)
+              if (!Array.isArray(items)) throw Error('评审结果格式不正确')
+              r.opinions[i] = items.map((f) => {
+                const location = positionsByLine[f.line - 1]
+                if (
+                  !Number.isInteger(f.line) ||
+                  !location ||
+                  typeof f.title !== 'string' ||
+                  typeof f.reason !== 'string'
+                )
+                  throw Error('缺少引用或差异行号越界')
+                return { line: f.line, title: f.title, reason: f.reason, location }
+              })
+            }
+          } catch (e) {
+            r.errors.push(`第 ${row + 1} 轮评审 ${i + 1} · ${(e as Error).message}`)
+          }
+          save(r)
+        }),
+      )
+      if (r.errors.length) break
+    }
     if (!r.errors.length) {
       try {
         const response = await request(0, 'cross')
@@ -307,9 +337,16 @@ export function localReview(root: string, dir: string, ask = consult) {
         goal = String(a.goal ?? '').trim(),
         criteria = String(a.criteria ?? '')
       if (!goal) throw Error('请填写目标')
-      const pair = (a.agents ?? ['codex', 'codex']) as Agent[]
-      if (!Array.isArray(pair) || pair.length !== 2 || pair.some((x) => !agents.includes(x)))
-        throw Error('请选择两位评审')
+      const reviewers = (a.agents === undefined ? ['codex', 'codex'] : a.agents) as Agent[]
+      if (
+        !Array.isArray(reviewers) ||
+        reviewers.length < 2 ||
+        reviewers.some((x) => !agents.includes(x))
+      )
+        throw Error('请至少选择两位评审')
+      const rounds = a.rounds === undefined ? 1 : a.rounds
+      if (typeof rounds !== 'number' || !Number.isInteger(rounds) || rounds < 1 || rounds > 6)
+        throw Error('评审轮次须为 1 到 6 的整数')
       if (
         a.paths !== undefined &&
         (!Array.isArray(a.paths) || a.paths.some((x) => typeof x !== 'string'))
@@ -326,7 +363,10 @@ export function localReview(root: string, dir: string, ask = consult) {
       const decide = engine(files)
       const q = decide({ phase: 'clarify', goal, criteria, answers: [] }).question
       if (q) return { question: q }
-      const roles = decide({ phase: 'review', goal }).roles!
+      const primaryRoles = decide({ phase: 'review', goal }).roles!
+      const roles = reviewers.map(
+        (_, i) => primaryRoles[i] ?? '独立寻找反例，核对需求、测试覆盖与遗漏的回归路径',
+      )
       const snapshot = capture(path, selected)
       const id = randomUUID(),
         core = digest(files)
@@ -334,7 +374,8 @@ export function localReview(root: string, dir: string, ask = consult) {
       const panel = cfg ? panelFor(cfg, path) : undefined
       let targets: (ReviewTarget | null)[] | undefined
       if (a.hosts !== undefined) {
-        if (!Array.isArray(a.hosts) || a.hosts.length !== 2) throw Error('请分别指定两位评审的主机')
+        if (!Array.isArray(a.hosts) || a.hosts.length !== reviewers.length)
+          throw Error('请为每位评审指定对应主机')
         if (!cfg || !panel?.workspaceId) throw Error('跨机联审需要配对并登记该仓库')
         const response = await deviceApi(cfg)('/local/skill-reviewers', {
           method: 'POST',
@@ -346,7 +387,7 @@ export function localReview(root: string, dir: string, ask = consult) {
         targets = a.hosts.map((host, i) => {
           if (host === 'local' || host === cfg.id) return null
           const matches = choices.filter(
-            (x) => x.agent === pair[i] && (x.name === host || x.nodeId === host),
+            (x) => x.agent === reviewers[i] && (x.name === host || x.nodeId === host),
           )
           if (matches.length !== 1)
             throw Error(
@@ -366,10 +407,11 @@ export function localReview(root: string, dir: string, ask = consult) {
         criteria,
         roles,
         core,
-        agents: pair,
+        agents: reviewers,
         snapshot,
         selected,
-        opinions: [null, null],
+        opinions: reviewers.map(() => null),
+        exchanges: Array.from({ length: rounds - 1 }, () => reviewers.map(() => null)),
         errors: [],
         state: 'preview',
       })
@@ -383,7 +425,8 @@ export function localReview(root: string, dir: string, ask = consult) {
         goal,
         criteria,
         roles,
-        agents: pair,
+        agents: reviewers,
+        rounds,
         core: core === baseId ? '出厂版' : core,
       }
     }
@@ -452,6 +495,7 @@ export function localReview(root: string, dir: string, ask = consult) {
       }
       await synced(r.id)
     }
+    const { round, rounds, stage, completed } = reviewProgress(r)
     return {
       id: r.id,
       panel: r.state === 'preview' ? undefined : panelInfo(r),
@@ -459,7 +503,12 @@ export function localReview(root: string, dir: string, ask = consult) {
       digest: r.snapshot.digest,
       state: r.state,
       stale: changed,
-      completed: r.opinions.filter(Boolean).length,
+      round,
+      rounds,
+      stage,
+      completed,
+      agents: r.agents,
+      exchanges: r.exchanges,
       errors: r.errors,
       findings: r.report ? r.opinions : undefined,
       report: r.report,

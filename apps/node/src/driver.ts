@@ -101,7 +101,7 @@ export async function openSession(
     },
     limited ? 'read-only' : 'danger-full-access',
   )
-  const clientInfo = { name: 'collab', version: '0.7.1' }
+  const clientInfo = { name: 'collab', version: '0.8.0' }
   try {
     const hello = await rpc.request(
       'initialize',

@@ -1,4 +1,4 @@
 interface:
   display_name: "Yakumo 联合评审"
-  short_description: "让两位本机 AI 独立审查 Git 改动，在当前会话核对分歧和证据"
+  short_description: "让多位 AI 并行审查 Git 改动并交叉复核，在当前会话核对分歧和证据"
   default_prompt: "请用 $yakumo 联审当前 Git 改动，先展示范围，再把带文件行号的结论发回这里。"

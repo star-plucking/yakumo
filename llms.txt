@@ -1,0 +1,30 @@
+# yakumo
+
+> AI coding agents can request a read-only Git diff review from two or more CLI sessions, run parallel cross-review rounds, and retrieve one evidence-backed report. The web workspace also supports human + AI group chats, multi-device tasks, and project reviews.
+
+## Install or connect
+
+- [Codex Skill](https://github.com/star-plucking/yakumo/blob/main/skills/yakumo/SKILL.md)
+- [Claude Code Skill](https://github.com/star-plucking/yakumo/blob/main/integrations/claude/skills/yakumo/SKILL.md)
+- [Antigravity Skill](https://github.com/star-plucking/yakumo/blob/main/integrations/antigravity/skills/yakumo/SKILL.md)
+- Linux x64, Git, Node.js 24, logged-in reviewer CLIs. From the cloned repository run ./scripts/install-review.sh with the desired entry names (codex, claude, antigravity). Reopen the host session.
+- Generic MCP client: start node with args ["/absolute/path/to/yakumo/apps/desktop/cli.ts","review-mcp"] over stdio. Initialize and request tools/list. No Hub or web build required for local reviews.
+- [MCP configuration example](https://github.com/star-plucking/yakumo/blob/main/docs/mcp.example.json)
+
+## Tool sequence
+
+1. review_preview: pass path (absolute Git root), goal and optional criteria, paths, agents, rounds, hosts, localOnly. Default scope is tracked staged and unstaged changes against HEAD. paths replaces that scope and can include new files. Limit 96 KiB of UTF-8 diff.
+   Example arguments: {"path":"/work/project","goal":"Check batch sizes 1 through 32 inclusive","agents":["codex","claude","antigravity"],"rounds":3,"localOnly":true}
+   Select at least two entries from codex, claude, antigravity, dsh, zcode. Repeated names start independent sessions. The MCP default is two Codex sessions. rounds is 1–6 including independent round 1, default 1. Each later round reads only completed prior rounds. The first client runs a separate final synthesis.
+   For explicitly requested cross-device work use one hosts entry per reviewer in the same order, e.g. ["local","Center","local"]. The remote must be paired, registered on the same project and opted in. Omit localOnly for remote work.
+2. If question is returned, clarify the goal and preview again. Show paths, base, agents, hosts and rounds. Stop for preview-only requests. Otherwise call review_start once with {"id":"<preview id>"}.
+3. Poll review_status with {"id":"<same id>","wait":true} while running. Each wait lasts up to 20 seconds. Read round, rounds, stage, completed and agents. A summary is still pending until state is done. Parse the JSON in result.content[0].text after checking isError.
+4. On done return report, findings, exchanges, id and panel.url if present. Preserve disagreement and evidence. Mark stale results as outdated. On failed show errors. Use review_retry with the same id for requested retries of unfinished work on an unchanged snapshot. Preview again if the diff changed.
+5. The four MCP tools cover Skill reviews. Use the web workspace for group chats and task dispatch.
+
+## Team workspace
+
+- [Deployment](https://github.com/star-plucking/yakumo/blob/main/docs/deployment.md)
+- [Group chat](https://github.com/star-plucking/yakumo/blob/main/docs/v0.4-groups.md)
+- [Multi-device teams](https://github.com/star-plucking/yakumo/blob/main/docs/v0.6.md)
+- [Project review](https://github.com/star-plucking/yakumo/blob/main/docs/v0.4-review.md)
