@@ -1,0 +1,810 @@
+/* Cross review and skill library */
+nav .review-link {
+  justify-content: flex-start;
+  margin: 9px 0 0;
+  padding: 8px 12px;
+  background: transparent;
+  border-color: var(--line);
+  color: #46516c;
+  gap: 10px;
+}
+nav .review-link:hover,
+nav .review-link.selected {
+  background: var(--soft);
+  color: var(--blue);
+}
+.review-link small {
+  margin-left: auto;
+  letter-spacing: 0.25px;
+}
+nav .review-link + .chief-link {
+  margin-block: 12px;
+  padding-block: 9px;
+}
+nav .thread-filters button {
+  padding-inline: 6px;
+  font-size: 11.5px;
+}
+nav .explore {
+  gap: 1px;
+  padding-block: 8px;
+}
+nav .explore button {
+  padding-block: 7px;
+}
+.review-page,
+.library-page {
+  overflow: auto;
+  min-height: 0;
+  background: #f8f9fd;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.review-inner,
+.library-inner {
+  padding: clamp(20px, 3vw, 42px);
+  margin: 0 auto;
+  max-width: 1250px;
+  overflow-wrap: anywhere;
+}
+.library-inner {
+  max-width: 1030px;
+}
+.review-header,
+.review-actions,
+.review-participants,
+.review-participants > div,
+.skill-title,
+.skill-select > div,
+.skill-ops,
+.review-tabs,
+.skill-filters,
+.review-header a,
+.review-badge,
+.review-upload,
+.selected-source,
+.source-browser button,
+.reviewers button,
+.report-tabs,
+.verdict-filters,
+.review-location h3,
+.review-turn,
+.review-progress {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.review-header,
+.review-actions,
+.review-participants,
+.skill-select > div,
+.review-tabs,
+.report-tabs,
+.verdict-filters,
+.skill-filters {
+  flex-wrap: wrap;
+}
+.review-header {
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.review-header h1 {
+  font-size: 25px;
+  letter-spacing: -0.55px;
+}
+.review-header p,
+.library-page p,
+.review-card p,
+.skill-select p,
+.review-card > small,
+.skill-modal small,
+.repair-dialog small {
+  font-size: 13px;
+  line-height: 1.75;
+  color: #626f87;
+  margin-top: 6px;
+  white-space: pre-wrap;
+}
+.review-badge {
+  border: 1px solid #dfe0fb;
+  color: #5456b8;
+  background: #eeeffe;
+  border-radius: 16px;
+  font-size: 12px;
+  padding: 6px 12px;
+}
+.review-layout {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(0, 1.22fr) minmax(310px, 1fr);
+  gap: 18px;
+}
+.review-card,
+.skill-grid section {
+  background: white;
+  border: 1px solid var(--line);
+  box-shadow: 0 2px 4px #1c263b03;
+  border-radius: 18px;
+  padding: clamp(16px, 2vw, 25px);
+  min-width: 0;
+}
+.review-card h2,
+.repair-dialog h2 {
+  font-size: 17px;
+}
+.review-card h2 small {
+  display: inline;
+  margin-left: 6px;
+  font-weight: 400;
+}
+.review-card > .scope-row {
+  margin-top: 15px;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 186px), 1fr));
+}
+.review-card label {
+  margin-top: 14px;
+  min-width: 0;
+}
+.review-card .scope-row label,
+.review-card .team-choice {
+  margin: 0;
+}
+.review-card select {
+  text-overflow: ellipsis;
+}
+.project-review-scope > label {
+  margin-top: 0;
+}
+.project-snapshot {
+  background: #f6f8ff;
+  border: 1px solid #e3e7fc;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px 14px;
+  margin-top: 12px;
+}
+.project-snapshot strong,
+.project-snapshot span,
+.review-coverage {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.project-snapshot strong {
+  color: #4449a3;
+  font-size: 14px;
+}
+.project-snapshot span {
+  font-size: 12px;
+  color: #555f7c;
+}
+.project-snapshot p {
+  margin: 0;
+  color: #414e68;
+}
+.project-snapshot small {
+  line-height: 1.65;
+}
+.review-coverage {
+  flex-wrap: wrap;
+  margin-top: 10px;
+  font-size: 13px;
+  color: #53617d;
+}
+.review-reads {
+  margin-top: 12px;
+  line-height: 1.8;
+}
+.review-reads summary {
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--blue);
+}
+.review-result summary::after {
+  flex: 0 0 18px;
+  line-height: 18px;
+  text-align: center;
+}
+.review-reads code {
+  display: block;
+  font-size: 12px;
+}
+.review-tabs {
+  flex-wrap: wrap;
+  gap: 4px;
+  border-bottom: 1px solid var(--line);
+  margin: 14px 0;
+}
+.review-tabs button,
+.review-tabs .review-upload {
+  border: none;
+  background: transparent;
+  color: #68748b;
+  padding: 9px 8px;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  gap: 5px;
+  margin: 0;
+  border-radius: 0;
+}
+.review-tabs button:hover,
+.review-tabs .review-upload:hover,
+.review-tabs button[aria-pressed='true'] {
+  color: var(--blue);
+  box-shadow: inset 0 -2px var(--blue);
+}
+.review-upload {
+  position: relative;
+}
+.review-upload input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  margin: 0;
+}
+.review-upload:focus-within {
+  outline: 2px solid var(--blue);
+}
+.code-input input {
+  background: #f8f9fc;
+  border-radius: 10px 10px 0 0;
+}
+.code-input textarea {
+  display: block;
+  font:
+    13px/1.75 ui-monospace,
+    monospace;
+  border-radius: 0 0 10px 10px;
+  border-top: 0;
+  tab-size: 2;
+  resize: vertical;
+  min-height: 148px;
+}
+.source-browser {
+  padding: 12px;
+  border-radius: 12px;
+  background: #f7f8fc;
+}
+.source-browser > input {
+  margin: 8px 0;
+}
+.source-browser button {
+  gap: 8px;
+  white-space: normal;
+  text-align: left;
+  justify-content: space-between;
+  overflow-wrap: anywhere;
+  width: 100%;
+  margin-top: 6px;
+}
+.review-filelist,
+.reviewers,
+.repair-choices {
+  max-height: 300px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.review-filelist {
+  margin-top: 5px;
+}
+.selected-source {
+  margin-top: 10px;
+  background: #f6f8fc;
+  padding: 9px 12px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+.selected-source b {
+  min-width: 0;
+  flex: 1;
+}
+.selected-source button {
+  padding: 3px;
+}
+.selected-source a,
+.selected-source small {
+  flex: none;
+}
+.reviewers {
+  display: grid;
+  gap: 6px;
+  margin: 13px 0;
+}
+.reviewers button {
+  justify-content: flex-start;
+  text-align: left;
+  width: 100%;
+  white-space: normal;
+  min-width: 0;
+}
+.reviewers button div {
+  min-width: 0;
+  flex: 1;
+}
+.reviewers button > span:last-child {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  flex: none;
+}
+.reviewers [aria-pressed='true'] {
+  background: #f4f4ff;
+  border-color: #adadf5;
+  color: #4245ad;
+}
+.reviewers [aria-pressed='true'] > span:last-child {
+  background: var(--blue);
+  color: white;
+}
+.reviewers button svg {
+  width: 15px;
+}
+.review-card .begin-review {
+  margin-top: 16px;
+}
+.skill-select {
+  margin-top: 16px;
+}
+.skill-title {
+  font-size: 13px;
+  gap: 6px;
+}
+.skill-title svg {
+  color: var(--blue);
+}
+.skill-title a {
+  margin-left: auto;
+  text-decoration: none;
+  font-size: 12px;
+}
+.skill-select > div + div {
+  margin: 9px 0 2px;
+  gap: 6px;
+}
+.skill-select button {
+  padding: 5px 10px;
+  border-radius: 15px;
+  font-size: 12px;
+  white-space: normal;
+  gap: 3px;
+  overflow-wrap: anywhere;
+}
+.skill-select button svg {
+  width: 13px;
+}
+.skill-select button[aria-pressed='true'] {
+  background: #eeeeff;
+  border-color: #c8c9f6;
+  color: #494dbb;
+}
+.skill-select details {
+  font-size: 12px;
+}
+.skill-select summary {
+  font-size: 12px;
+}
+.skill-select p,
+.skill-modal p {
+  white-space: pre-wrap;
+  max-height: 230px;
+  overflow: auto;
+}
+.room-skills {
+  gap: 5px;
+}
+.room-skills.chosen {
+  color: var(--blue);
+  background: var(--soft);
+}
+.room .supervisor-strip > span {
+  margin-right: auto;
+}
+.modal .skill-modal,
+.modal .repair-dialog {
+  width: min(100%, 555px);
+  text-align: left;
+  white-space: normal;
+}
+.skill-filters {
+  gap: 12px;
+  margin-bottom: 15px;
+}
+.skill-filters .find-room {
+  min-width: min(205px, 100%);
+  flex: 1;
+}
+.skill-filters select {
+  width: min(100%, 205px);
+  font-size: 13px;
+}
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 14px;
+}
+.skill-grid section {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+}
+.skill-grid header {
+  gap: 10px;
+}
+.skill-grid section p {
+  margin: 12px 0;
+}
+.skill-grid details {
+  margin-bottom: 14px;
+}
+.skill-ops {
+  margin-top: auto;
+  gap: 4px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.skill-ops .link {
+  margin-right: auto;
+}
+.skill-grid h3 {
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+.skill-ops svg {
+  width: 15px;
+}
+.review-result .review-inner {
+  max-width: 960px;
+}
+.review-summary .review-header {
+  margin: 0;
+}
+.review-summary h2 {
+  margin-top: 5px;
+}
+.review-header a {
+  font-size: 13px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.review-actions {
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 13px;
+}
+.review-header .review-actions {
+  margin-top: 0;
+  gap: 14px;
+}
+.review-progress {
+  gap: 5px;
+  margin: 19px 0 13px;
+}
+.review-progress span {
+  min-width: 0;
+  flex: 1;
+  text-align: center;
+  font-size: 12px;
+  color: var(--dim);
+  border-top: 4px solid var(--line);
+  padding-top: 7px;
+}
+.review-progress .past {
+  color: var(--green);
+  border-color: #42b59c;
+}
+.review-progress .current {
+  color: var(--blue);
+  border-color: #7779df;
+}
+.review-participants {
+  gap: 10px;
+}
+.review-participants > div {
+  flex: 1 0 185px;
+  max-width: 100%;
+  font-size: 13px;
+  border-radius: 10px;
+  padding: 11px;
+  background: #f7f8fc;
+  min-width: 0;
+}
+.review-participants span:last-child {
+  margin-left: auto;
+  font-size: 12px;
+  flex: none;
+}
+.review-end {
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+  margin-top: 18px;
+}
+.question {
+  display: grid;
+  gap: 8px;
+}
+.question button {
+  justify-self: end;
+}
+.report-tabs {
+  gap: 6px;
+  margin: 18px 0 10px;
+}
+.report-tabs button,
+.verdict-filters button {
+  border: 0;
+  color: var(--dim);
+  background: transparent;
+}
+.report-tabs [aria-pressed='true'],
+.verdict-filters [aria-pressed='true'] {
+  color: #494bb8;
+  background: #eaeafd;
+  font-weight: 600;
+}
+.verdict-filters {
+  margin-top: 14px;
+  gap: 6px;
+}
+.verdict-filters button {
+  padding: 6px 10px;
+  background: #f5f6f9;
+  font-size: 12px;
+  border-radius: 18px;
+}
+.review-location,
+.review-thread + .review-thread {
+  border-top: 1px solid var(--line);
+  margin-top: 18px;
+  padding-top: 17px;
+}
+.review-location pre {
+  width: 100%;
+  overflow: auto;
+  padding: 12px 15px;
+  color: #e1ebff;
+  background: #202c42;
+  border-radius: 10px;
+}
+.review-location code {
+  background: none;
+}
+.review-card > code {
+  display: block;
+  margin-block: 6px;
+  overflow-wrap: anywhere;
+}
+.review-card > h3 {
+  margin-top: 17px;
+}
+.review-finding {
+  padding-block: 8px;
+}
+.review-finding summary {
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.review-finding summary strong {
+  flex: 1;
+  font-size: 14px;
+  color: var(--ink);
+  min-width: min(175px, 100%);
+}
+.review-finding summary span {
+  color: var(--blue);
+  font-size: 12px;
+}
+.review-finding summary em {
+  border-radius: 6px;
+  font-weight: 600;
+  padding: 2px 8px;
+}
+.review-finding [data-level='高'] {
+  color: #ac3540;
+  background: #ffebef;
+}
+.review-finding [data-level='中'] {
+  color: #9c6610;
+  background: #fff0d2;
+}
+.review-finding dl {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  gap: 9px;
+  line-height: 1.75;
+}
+.review-finding dt {
+  color: var(--dim);
+  font-size: 13px;
+}
+.review-finding dd {
+  margin: 0;
+  white-space: pre-wrap;
+}
+.review-vote {
+  background: #f6f7fb;
+  border-radius: 12px;
+  padding: 11px 14px;
+  font-size: 13px;
+  line-height: 1.75;
+  margin-top: 6px;
+}
+.review-vote b {
+  color: var(--blue);
+}
+.review-turn {
+  align-items: flex-start;
+  margin: 16px 0;
+}
+.review-turn > div {
+  min-width: 0;
+  flex: 1;
+}
+.review-turn p,
+.ask-user {
+  padding: 9px 13px;
+  border-radius: 4px 14px 14px;
+  background: #f5f6fa;
+}
+.review-turn .review-ask,
+.ask-user {
+  color: #4444b5;
+  background: #eeedff;
+}
+.repair-dialog .repair-choices .grant {
+  align-items: flex-start;
+  margin: 10px 0;
+  white-space: normal;
+}
+.repair-choices label {
+  display: flex;
+  gap: 9px;
+  overflow-wrap: anywhere;
+}
+.repair-choices label input {
+  flex: none;
+  width: auto;
+  margin-top: 4px;
+}
+.repair-dialog > .primary {
+  margin-top: 18px;
+  width: 100%;
+}
+@media (max-width: 1120px) {
+  .review-layout {
+    grid-template-columns: 1fr;
+  }
+  .room-buttons .room-skills span {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .review-inner,
+  .library-inner {
+    padding: 18px 13px;
+  }
+  .review-header {
+    margin-bottom: 13px;
+  }
+  .review-header h1 {
+    font-size: 21px;
+  }
+  .review-badge {
+    display: none;
+  }
+  .review-actions {
+    gap: 6px;
+  }
+  .review-actions button {
+    padding: 7px 9px;
+    font-size: 12px;
+  }
+  .report-tabs button {
+    padding: 7px 9px;
+  }
+  .review-progress {
+    gap: 3px;
+  }
+  .review-progress span {
+    font-size: 11px;
+  }
+  .review-tabs button,
+  .review-tabs .review-upload {
+    font-size: 12px;
+    padding: 7px 5px;
+  }
+  .review-location h3 {
+    font-size: 14px;
+  }
+  .review-finding dl {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+  .review-finding dd {
+    margin-bottom: 8px;
+  }
+  .thread-filters {
+    gap: 0;
+  }
+  .room-buttons .plain {
+    padding: 5px;
+  }
+  .room-skills span {
+    display: none;
+  }
+  .supervisor-strip {
+    flex-wrap: wrap;
+  }
+}
+@media (max-height: 780px) {
+  nav {
+    padding-top: 10px;
+  }
+  .chief-link {
+    margin: 8px 0;
+  }
+  .explore {
+    margin-top: 8px;
+  }
+  nav .explore button {
+    padding: 5px 8px;
+  }
+  .account {
+    padding-top: 9px;
+  }
+  .thread-list {
+    min-height: 108px;
+  }
+  nav {
+    overflow: auto;
+  }
+}
+
+.review-finding summary {
+  padding-right: 10px;
+}
+.review-finding summary:after {
+  line-height: 1;
+  transform-origin: center;
+}
+.review-card .review-thread .review-ask {
+  color: var(--blue);
+}
+.review-page .review-inner,
+.review-location,
+.report-tabs,
+.review-result .review-card {
+  min-width: 0;
+}
+.review-result [role='alert'],
+.review-card p.danger {
+  color: #b5363c;
+}
+@media (max-width: 450px) {
+  .review-tabs {
+    gap: 2px;
+  }
+  .review-tabs button,
+  .review-upload {
+    font-size: 12px;
+  }
+  .review-tabs button svg,
+  .review-upload svg {
+    width: 15px;
+  }
+  .review-card .scope-row {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "runtime": {
+    "kind": "antigravity",
+    "version": "1.5.30",
+    "delivery": "queue"
+  },
+  "access": {
+    "requested": "full",
+    "source": "--dangerously-skip-permissions",
+    "verification": "requested"
+  },
+  "events": [
+    [
+      "initialize"
+    ],
+    [
+      "session/new"
+    ],
+    [
+      "session/prompt"
+    ],
+    [
+      "session/update",
+      "available_commands_update"
+    ],
+    [
+      "session/update",
+      "usage_update"
+    ],
+    [
+      "session/update",
+      "session_info_update"
+    ],
+    [
+      "session/update",
+      "agent_message_chunk"
+    ],
+    [
+      "session/update",
+      "usage_update"
+    ],
+    [
+      "session/prompt/result",
+      "end_turn"
+    ],
+    [
+      "session/prompt"
+    ],
+    [
+      "session/update",
+      "agent_message_chunk"
+    ],
+    [
+      "session/update",
+      "usage_update"
+    ],
+    [
+      "session/prompt/result",
+      "end_turn"
+    ],
+    [
+      "session/prompt"
+    ],
+    [
+      "session/update",
+      "usage_update"
+    ],
+    [
+      "session/update",
+      "tool_call"
+    ],
+    [
+      "session/update",
+      "tool_call_update"
+    ],
+    [
+      "session/update",
+      "usage_update"
+    ],
+    [
+      "session/update",
+      "tool_call"
+    ],
+    [
+      "session/update",
+      "tool_call_update"
+    ],
+    [
+      "session/update",
+      "agent_message_chunk"
+    ],
+    [
+      "session/update",
+      "agent_message_chunk"
+    ],
+    [
+      "session/update",
+      "agent_message_chunk"
+    ],
+    [
+      "session/update",
+      "usage_update"
+    ],
+    [
+      "session/prompt/result",
+      "end_turn"
+    ],
+    [
+      "session/close"
+    ]
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "runtime": {
+    "kind": "dsh",
+    "version": "0.2.2-rc.5",
+    "delivery": "queue"
+  },
+  "access": {
+    "requested": "full",
+    "source": "DSH_PERMISSION_MODE",
+    "verification": "requested"
+  },
+  "events": [
+    [
+      "initialize"
+    ],
+    [
+      "session/new"
+    ],
+    [
+      "session/prompt"
+    ],
+    [
+      "session/update",
+      "agent_thought_chunk"
+    ],
+    [
+      "session/update",
+      "agent_message_chunk"
+    ],
+    [
+      "session/update",
+      "usage_update"
+    ],
+    [
+      "session/prompt/result",
+      "end_turn"
+    ],
+    [
+      "session/prompt"
+    ],
+    [
+      "session/update",
+      "agent_message_chunk"
+    ],
+    [
+      "session/update",
+      "usage_update"
+    ],
+    [
+      "session/prompt/result",
+      "end_turn"
+    ],
+    [
+      "session/prompt"
+    ],
+    [
+      "session/update",
+      "agent_thought_chunk"
+    ],
+    [
+      "session/update",
+      "usage_update"
+    ],
+    [
+      "session/update",
+      "tool_call"
+    ],
+    [
+      "session/update",
+      "tool_call_update"
+    ],
+    [
+      "session/update",
+      "agent_message_chunk"
+    ],
+    [
+      "session/update",
+      "usage_update"
+    ],
+    [
+      "session/prompt/result",
+      "end_turn"
+    ],
+    [
+      "session/close"
+    ]
+  ]
+}

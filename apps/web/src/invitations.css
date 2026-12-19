@@ -1,0 +1,79 @@
+.yk-recent,
+.yk-incoming {
+  margin-block: 12px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.yk-recent > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 6px;
+  max-height: 160px;
+  overflow: auto;
+}
+.yk-recent > div > button,
+.yk-pending {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  max-width: 100%;
+  border-radius: 10px;
+  border: 1px solid #dfe3fc;
+  background: #f5f6ff;
+  color: var(--blue);
+  padding: 6px 10px;
+  font-size: 13px;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.yk-recent > div > button:hover:not(:disabled) {
+  background: #e5e9ff;
+}
+.yk-recent button span {
+  min-width: 0;
+}
+.yk-recent button span small {
+  display: block;
+  color: var(--dim);
+  font-size: 11px;
+}
+.yk-recent button svg,
+.yk-incoming button svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+}
+.yk-pending .plain {
+  padding: 2px 0;
+  color: var(--dim);
+}
+.yk-incoming > div {
+  display: grid;
+  gap: 5px;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 8px;
+  background: #f6f7ff;
+}
+.yk-incoming footer {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  align-items: center;
+}
+.yk-incoming footer button.primary {
+  margin: 0;
+  padding: 7px 12px;
+}
+.account .devices .yk-count {
+  background: var(--blue);
+  color: white;
+  border-radius: 16px;
+  padding: 0 6px;
+  min-width: 18px;
+}

@@ -1,0 +1,310 @@
+.thread-item {
+  position: relative;
+}
+.thread-item .archive-quick {
+  position: absolute;
+  right: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 7px;
+  color: #687391;
+  opacity: 0;
+  pointer-events: none;
+}
+.thread-item:is(:hover, :focus-within) .thread-row {
+  padding-right: 39px;
+}
+.thread-item:is(:hover, :focus-within) time {
+  display: none;
+}
+.thread-item:is(:hover, :focus-within) .archive-quick {
+  opacity: 1;
+  pointer-events: auto;
+}
+.archive-quick svg,
+.bar-archive svg {
+  width: 16px;
+  height: 16px;
+}
+.archive-quick:hover,
+.bar-archive.saved {
+  color: var(--blue);
+  background: var(--soft);
+}
+.bar-controls .bar-archive {
+  gap: 5px;
+  font-size: 12px;
+  padding: 7px;
+}
+.explore .archive-link small {
+  color: #6a7690;
+  font-variant-numeric: tabular-nums;
+}
+.archive-link .mention-count + small {
+  margin-left: 0;
+}
+.archive-page {
+  overflow: auto;
+  background: #f8f9fd;
+  min-width: 0;
+}
+.archive-inner {
+  max-width: 990px;
+  margin: auto;
+  padding: clamp(18px, 3.8vw, 48px);
+}
+.archive-inner > header {
+  display: block;
+}
+.archive-inner h1 {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.archive-inner h1 small {
+  white-space: nowrap;
+  font-size: 13px;
+  letter-spacing: 0;
+  font-weight: 500;
+  color: var(--blue);
+  background: var(--soft);
+  padding: 4px 10px;
+  border-radius: 16px;
+}
+.archive-inner p {
+  margin-top: 8px;
+  color: var(--dim);
+  font-size: 13px;
+  line-height: 1.7;
+}
+.archive-tools,
+.archive-item,
+.archive-actions,
+.archive-text > span:first-child,
+.archive-notice {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.archive-tools {
+  flex-wrap: wrap;
+  margin: 24px 0 16px;
+}
+.archive-tools .find-room {
+  flex: 1;
+  min-width: min(100%, 220px);
+}
+.archive-tools select {
+  width: min(100%, 190px);
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.archive-tools .thread-filters {
+  margin: 0;
+  gap: 3px;
+}
+.archive-tools .thread-filters button {
+  padding: 7px 11px;
+}
+.archive-list {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  overflow: hidden;
+}
+.archive-item {
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 17px;
+}
+.archive-item + .archive-item {
+  border-top: 1px solid var(--line);
+}
+.archive-open {
+  min-width: 0;
+  flex: 1;
+  border: none;
+  background: transparent;
+  text-align: left;
+  justify-content: flex-start;
+  padding: 7px;
+  gap: 13px;
+}
+.archive-open:hover {
+  background: #f6f7fe;
+}
+.archive-open:hover strong {
+  color: var(--blue);
+}
+.archive-text {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.archive-text > span:first-child {
+  min-width: 0;
+  gap: 9px;
+}
+.archive-text strong,
+.archive-text > span:not(:first-child),
+.archive-text small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.archive-text .mention-count {
+  margin-left: 0;
+}
+.archive-text strong {
+  font-size: 14px;
+}
+.archive-text .badge {
+  font-size: 11px;
+  flex: none;
+}
+.archive-text small,
+.archive-actions time,
+.archive-text > span:not(:first-child) {
+  font-size: 12px;
+  color: var(--dim);
+  font-weight: 400;
+}
+.archive-text > span:not(:first-child) {
+  color: #475269;
+}
+.archive-actions {
+  flex: none;
+  gap: 14px;
+}
+.archive-actions button {
+  padding: 7px 11px;
+  gap: 6px;
+  font-size: 12px;
+}
+.archive-actions button:hover {
+  background: var(--soft);
+  color: var(--blue);
+}
+.archive-empty {
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: white;
+  margin-top: 24px;
+  padding: clamp(36px, 12vh, 110px) 22px;
+}
+.archive-empty > svg {
+  border-radius: 18px;
+  background: var(--soft);
+  color: var(--blue);
+  padding: 14px;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 12px;
+}
+.archive-empty h2 {
+  font-size: 17px;
+}
+.archive-empty .link {
+  margin: 14px auto 0;
+}
+.archive-notice {
+  position: fixed;
+  z-index: 9;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: #25314b;
+  color: white;
+  border-radius: 11px;
+  padding: 6px 9px 6px 14px;
+  box-shadow: 0 5px 22px #1725452a;
+  font-size: 13px;
+  gap: 9px;
+}
+.archive-notice .plain {
+  padding: 5px;
+  color: #c3d5ff;
+  font-size: 13px;
+}
+.archive-notice .plain:hover {
+  background: #ffffff1c;
+  color: white;
+}
+@media (hover: none), (max-width: 760px) {
+  .thread-item .archive-quick {
+    opacity: 1;
+    pointer-events: auto;
+    right: 1px;
+    padding: 9px;
+  }
+  .thread-item .thread-row {
+    padding-right: 39px;
+  }
+  .thread-item time {
+    display: none;
+  }
+  .bar-archive span {
+    display: none;
+  }
+}
+@media (max-width: 680px), (min-width: 761px) and (max-width: 920px) {
+  .archive-inner {
+    padding: 22px 12px;
+  }
+  .archive-tools {
+    margin-top: 16px;
+    gap: 9px;
+  }
+  .archive-tools .find-room {
+    flex-basis: 100%;
+  }
+  .archive-tools select {
+    flex: 1;
+    min-width: 0;
+  }
+  .archive-tools .thread-filters {
+    gap: 0;
+  }
+  .archive-tools .thread-filters button {
+    padding-inline: 7px;
+  }
+  .archive-item {
+    display: block;
+    padding: 12px;
+  }
+  .archive-open {
+    width: 100%;
+    padding: 3px 0;
+    gap: 8px;
+  }
+  .archive-open .thread-glyph {
+    width: 29px;
+    height: 29px;
+  }
+  .archive-actions {
+    margin: 6px 0 0 37px;
+    justify-content: space-between;
+  }
+  .archive-actions button {
+    padding: 6px 10px;
+  }
+  .archive-actions time {
+    font-size: 11px;
+  }
+}
+@media (max-height: 700px) {
+  nav .explore {
+    grid-template-columns: 1fr 1fr;
+  }
+  nav .explore button {
+    gap: 5px;
+    font-size: 12px;
+    padding: 5px 3px;
+  }
+  nav .explore button:not(.archive-link) small {
+    display: none;
+  }
+}

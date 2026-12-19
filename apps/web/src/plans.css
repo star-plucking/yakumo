@@ -1,0 +1,148 @@
+.yk-plans {
+  color: var(--ink);
+  padding: 0;
+  width: min(660px, 94vw);
+  max-height: 90dvh;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 20px 90px #18224736;
+  overflow-wrap: anywhere;
+}
+.yk-plans[open] {
+  display: flex;
+  flex-direction: column;
+}
+.yk-plans::backdrop {
+  background: #15173550;
+}
+.yk-plan-body,
+.yk-plan-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.yk-plan-body {
+  padding: 20px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.yk-plan-body > * {
+  flex: none;
+}
+.yk-plan-card {
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.yk-plan-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.yk-plan-row select,
+.yk-plan-row textarea {
+  width: auto;
+  min-width: 120px;
+  flex: 1;
+}
+.yk-plan-row b {
+  min-width: 0;
+  margin-right: auto;
+}
+.yk-plan-row b + select + select {
+  flex: 3;
+}
+.yk-plan-body:has(.yk-plan-actions) {
+  padding-bottom: 0;
+  scroll-padding-bottom: 124px;
+}
+.yk-plan-actions {
+  position: sticky;
+  bottom: 0;
+  margin-top: 2px;
+  background: white;
+  border-top: 1px solid var(--line);
+  padding-block: 10px 14px;
+}
+.yk-plan-actions > .yk-plan-row {
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+.yk-plan-row > .link:first-child,
+.yk-plan-row > .plain:first-child,
+.yk-plan-row > small:first-child {
+  margin-right: auto;
+}
+.yk-plan-head {
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--line);
+}
+.yk-plan-head h2 {
+  flex: 1;
+}
+.yk-plan-head > svg,
+.yk-plan-card[data-step='active'] em {
+  color: var(--blue);
+}
+.yk-plan-scope {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.yk-plan-scope > * {
+  flex: 1;
+  min-width: 150px;
+}
+.yk-plans label {
+  display: grid;
+  gap: 5px;
+  font-size: 13px;
+}
+.yk-plans p {
+  white-space: pre-wrap;
+}
+.yk-plan-body summary {
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--blue);
+}
+.yk-plans progress {
+  height: 6px;
+  width: 100%;
+  accent-color: var(--blue);
+}
+.yk-plan-card[data-step='done'] em {
+  background: #e7f8f3;
+  color: var(--green);
+}
+.yk-plan-card:is([data-step='blocked'], [data-step='decision'], [data-step='review']) em,
+.yk-plan-note {
+  color: #8a480b;
+  background: #fff5e6;
+}
+.yk-plan-note {
+  font-size: 13px;
+  padding: 8px 14px;
+}
+.yk-plan-dep {
+  padding: 3px 9px;
+}
+.yk-plan-dep[aria-pressed='true'] {
+  background: var(--soft);
+  border-color: var(--blue);
+  color: var(--blue);
+}
+@media (max-width: 520px) {
+  .yk-plan-body {
+    padding: 12px;
+  }
+  .yk-plan-card {
+    padding: 10px;
+  }
+  .yk-plan-row b + select + select {
+    flex: 1 1 100%;
+    order: 1;
+  }
+}

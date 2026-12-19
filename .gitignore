@@ -1,0 +1,16 @@
+node_modules/
+.tools/
+.data/
+dist/
+coverage/
+*.tsbuildinfo
+*.sqlite*
+*.db*
+*.log
+*.jsonl
+.env*
+*.key
+*.pem
+*.crt
+credentials*
+sessions/

@@ -1,0 +1,66 @@
+{
+  "runtime": {
+    "kind": "codex",
+    "version": "codex-cli 0.177.4",
+    "delivery": "steer"
+  },
+  "access": {
+    "requested": "full",
+    "nativeMode": "dangerFullAccess",
+    "approvalPolicy": "never",
+    "source": "thread/start",
+    "verification": "confirmed"
+  },
+  "events": [
+    [
+      "initialize"
+    ],
+    [
+      "thread/start"
+    ],
+    [
+      "turn/start",
+      "inProgress"
+    ],
+    [
+      "item/completed",
+      "agentMessage"
+    ],
+    [
+      "turn/completed",
+      "completed"
+    ],
+    [
+      "turn/start",
+      "inProgress"
+    ],
+    [
+      "item/completed",
+      "agentMessage"
+    ],
+    [
+      "turn/completed",
+      "completed"
+    ],
+    [
+      "turn/start",
+      "inProgress"
+    ],
+    [
+      "item/completed",
+      "agentMessage"
+    ],
+    [
+      "item/completed",
+      "agentMessage"
+    ],
+    [
+      "turn/completed",
+      "completed"
+    ],
+    [
+      "thread/unsubscribe",
+      "unsubscribed"
+    ]
+  ]
+}

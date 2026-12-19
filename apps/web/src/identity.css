@@ -1,0 +1,80 @@
+.modal .identity-card {
+  width: min(560px, 96vw);
+  overflow: auto;
+  max-height: 90dvh;
+}
+.identity-card header > div {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.identity-card header h2 {
+  margin: 0;
+  font-size: 17px;
+}
+.id-bar,
+.id-bar strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.id-bar {
+  margin: 18px 0 10px;
+  font-size: 13px;
+}
+.id-bar > :first-child {
+  margin-right: auto;
+}
+.id-bar span,
+.id-history small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.id-bar button {
+  font-size: 12px;
+}
+.identity-card textarea {
+  width: 100%;
+  margin: 0;
+}
+.id-history {
+  max-height: 32dvh;
+  overflow: auto;
+}
+.id-history button.plain {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding: 10px 4px;
+  text-align: left;
+}
+.id-history span {
+  flex: 1;
+  min-width: 0;
+}
+.id-history b,
+.id-history small {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.id-history b {
+  font-size: 13px;
+  margin-bottom: 3px;
+}
+@media (max-width: 520px) {
+  .agent-actions {
+    gap: 10px;
+  }
+  .agent-line .agent-actions {
+    margin-left: auto;
+  }
+  .id-bar button {
+    padding: 5px;
+  }
+}

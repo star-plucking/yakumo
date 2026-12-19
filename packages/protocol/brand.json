@@ -1,0 +1,21 @@
+{
+  "name": "yakumo",
+  "slogan": "Intelligence Beyond Boundaries.",
+  "parts": [
+    {
+      "syllable": "YA",
+      "meaning": "Your Agents",
+      "zh": "你的智能体"
+    },
+    {
+      "syllable": "KU",
+      "meaning": "Knowledge Unification",
+      "zh": "知识融合"
+    },
+    {
+      "syllable": "MO",
+      "meaning": "Multi-agent Orchestration",
+      "zh": "多智能体编排"
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+.modal .learning-modal {
+  width: min(100%, 650px);
+  padding: clamp(14px, 4vw, 24px);
+  min-width: 0;
+  text-align: left;
+}
+.learning {
+  display: grid;
+  gap: 10px;
+  color: var(--ink);
+  font-size: 14px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.learning small {
+  color: var(--dim);
+  font-size: 12px;
+}
+.learning .review-actions {
+  justify-content: space-between;
+}
+.candidate {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+}
+.candidate summary {
+  cursor: pointer;
+  display: flex;
+  gap: 12px;
+  padding: 14px;
+  align-items: center;
+}
+.candidate summary:hover {
+  background: var(--hover);
+  border-radius: inherit;
+}
+.candidate summary span:first-of-type {
+  flex: 1;
+}
+.candidate summary small {
+  display: block;
+}
+.candidate summary svg,
+.learning-open svg {
+  color: var(--blue);
+  width: 17px;
+}
+.candidate summary span:last-child {
+  font-size: 12px;
+  color: var(--dim);
+}
+.candidate summary span.pending:last-child {
+  color: var(--blue);
+}
+.candidate summary::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-right: 1px solid var(--dim);
+  border-bottom: 1px solid var(--dim);
+  transform: rotate(45deg);
+}
+.candidate[open] summary::after {
+  transform: rotate(-135deg);
+}
+.candidate-body {
+  display: grid;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  padding: 14px;
+}
+.candidate-body label {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+}
+.candidate-body input,
+.candidate-body textarea {
+  min-width: 0;
+  width: 100%;
+  font-weight: normal;
+}
+.candidate-body > button {
+  justify-self: start;
+}
+.candidate-body p {
+  white-space: pre-wrap;
+  margin: 0;
+}
+.candidate-body .review-actions .plain {
+  margin-right: auto;
+}
+.candidate-evidence {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.candidate-evidence:empty {
+  display: none;
+}
+.candidate-evidence span {
+  background: var(--soft);
+  color: var(--blue);
+  border-radius: 6px;
+  padding: 3px 7px;
+  font-size: 12px;
+}

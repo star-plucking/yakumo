@@ -1,0 +1,57 @@
+.yk-sr {
+  max-width: 960px;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.yk-sr details {
+  border-top: 1px solid var(--line);
+  margin-top: 16px;
+  padding-top: 12px;
+}
+.yk-sr summary {
+  cursor: pointer;
+  color: var(--blue);
+  font-size: 13px;
+}
+.yk-sr details > code {
+  display: block;
+  white-space: pre-wrap;
+  margin-top: 6px;
+}
+.yk-sr .review-participants > div > div {
+  min-width: 0;
+  flex: 1;
+}
+.yk-sr .review-participants svg {
+  color: var(--blue);
+  flex: none;
+}
+.yk-sr-report {
+  line-height: 1.75;
+  overflow: auto;
+}
+.yk-sr-report :is(h1, h2, h3, h4, p, ol, ul, pre, table) {
+  margin: 12px 0;
+}
+.yk-sr-report h1 {
+  font-size: 20px;
+}
+.yk-sr-report h2:first-child {
+  margin-top: 0;
+}
+.yk-sr-report pre,
+.yk-sr-report table {
+  overflow: auto;
+  max-width: 100%;
+  display: block;
+}
+.yk-sr-report pre {
+  padding: 12px;
+  background: #f5f7fa;
+  border-radius: 10px;
+}
+.yk-sr-report :is(th, td) {
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+}
